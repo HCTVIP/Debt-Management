@@ -7,7 +7,7 @@ import { resizeImage } from '../utils'
  * Ảnh xác nhận giao hàng. Chuyến đã lưu thì tải lên ngay; chuyến mới thì giữ trong `pending` và tải lên sau khi lưu chuyến.
  */
 function ProofPhotos({ shipmentId, pending, setPending }) {
-  const { run } = useApp()
+  const { run, ask } = useApp()
   const [saved, setSaved] = useState([])
   const [loading, setLoading] = useState(!!shipmentId)
   const fileRef = useRef()
@@ -37,7 +37,7 @@ function ProofPhotos({ shipmentId, pending, setPending }) {
     }
   })
   const del = run(async (name) => {
-    if (!confirm('Xoá ảnh này?')) return
+    if (!(await ask('Xoá ảnh này?', { ok: 'Xoá', danger: true }))) return
     await api(`/shipments/${shipmentId}/proofs/${name}`, 'DELETE')
     await load()
   })

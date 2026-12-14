@@ -7,7 +7,7 @@ import OrderForm from './OrderForm.jsx'
 import PaymentForm from './PaymentForm.jsx'
 
 export default function OrderDetail({ id, close }) {
-  const { openSheet, reload, run } = useApp()
+  const { openSheet, reload, run, ask } = useApp()
   const { openPartner, openProduct, openShipment } = useLinks()
   const st = useData([`/orders/${id}`, { path: `/shipments?order_id=${id}`, optional: true }])
   if (!st.data) return <Status state={st} />
@@ -16,13 +16,13 @@ export default function OrderDetail({ id, close }) {
   const ships = st.data[1] || []
 
   const del = run(async () => {
-    if (!confirm('Xoá đơn?')) return
+    if (!(await ask('Xoá đơn?', { ok: 'Xoá', danger: true }))) return
     await api('/orders/' + id, 'DELETE')
     close()
     reload()
   })
   const delPay = run(async (pid) => {
-    if (!confirm('Xoá lần thanh toán này?')) return
+    if (!(await ask('Xoá lần thanh toán này?', { ok: 'Xoá', danger: true }))) return
     await api('/payments/' + pid, 'DELETE')
     reload()
   })

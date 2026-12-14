@@ -486,3 +486,101 @@ button.btn:disabled{opacity:.5}
 @media (min-width:1500px){
   .pfilters,.plist{padding-left:max(24px,calc((100% - 1280px)/2));padding-right:max(24px,calc((100% - 1280px)/2))}
 }
+
+/* ===================================================================
+   Hộp thoại theo thiết kế Figma "Task management website": nền tối #191B1D,
+   ô nhập nền #131517, viền #313539, nút chính màu cam #EF8F00, bo góc lớn.
+   Áp dụng cho cả web (giữa màn hình) và app (trượt từ dưới lên).
+   =================================================================== */
+:root{--m-bg:#191b1d;--m-bg2:#131517;--m-line:#313539;--m-tx:#fff;--m-mut:#9ca3a8;--m-acc:#ef8f00;--m-acc-tx:#131517;--m-red:#ff6b5e;--m-grn:#4ade80}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.sheet-bg{background:rgba(10,11,12,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sheet,.dlg{background:var(--m-bg);color:var(--m-tx);color-scheme:dark;border:1px solid #26292d}
+.sheet{position:relative;border-radius:24px 24px 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.45)}
+.grabber span{background:#3b4045}
+.sheet h2{font-size:20px;font-weight:600;letter-spacing:-.2px;margin:2px 40px 16px 0}
+.sheet h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--m-mut);margin:20px 0 8px}
+.sheet b{font-weight:600}
+.sheet-x{position:absolute;top:12px;right:14px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:var(--m-line);color:#d1d5d8;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;transition:background .15s}
+.sheet-x:hover{background:#41474c}
+
+/* Nhãn và ô nhập */
+.sheet label{display:block;font-size:12px;font-weight:500;color:var(--m-mut);margin:2px 0 0}
+.sheet input,.sheet select,.sheet textarea{background-color:var(--m-bg2);border:1px solid var(--m-line);color:var(--m-tx);border-radius:12px;height:46px;transition:border-color .15s,box-shadow .15s}
+.sheet input::placeholder,.sheet textarea::placeholder{color:#6b7177}
+.sheet input:focus,.sheet select:focus,.sheet textarea:focus{outline:0;border-color:var(--m-acc);box-shadow:0 0 0 3px rgba(239,143,0,.22)}
+.sheet input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 100px var(--m-bg2) inset}
+.sheet select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%239ca3a8' stroke-width='2'/></svg>")}
+.sheet option{background:var(--m-bg2);color:var(--m-tx)}
+.sheet .dfield{background:var(--m-bg2);border-color:var(--m-line);color:var(--m-tx);border-radius:12px;height:46px}
+.sheet .dfield svg{color:var(--m-acc)}
+.sheet .dfield .ph{color:#6b7177}
+.sheet .fx{background:#3d4247;color:#d1d5d8}
+.sheet .fx:hover{background:#4a5157}
+
+/* Nút */
+.sheet button.btn,.dlg button.btn{background:var(--m-acc);color:var(--m-acc-tx);font-weight:600;border-radius:12px;height:46px;cursor:pointer}
+.sheet button.btn.sec,.dlg button.btn.sec{background:var(--m-line);color:#fff}
+.sheet button.btn.dan,.dlg button.btn.dan{background:rgba(255,107,94,.14);color:#ff8f85;box-shadow:inset 0 0 0 1px rgba(255,107,94,.45)}
+.sheet button.btn.sm{height:34px;border-radius:10px;font-weight:500}
+.sheet button.btn:hover:not(:disabled),.dlg button.btn:hover:not(:disabled){filter:brightness(1.1)}
+.sheet .acts{gap:10px;margin-top:18px}
+
+/* Chữ phụ, màu số tiền, liên kết, thẻ, nhãn */
+.sheet .mut,.sheet small,.sheet .state,.sheet .empty,.sheet .hint{color:var(--m-mut)}
+.sheet .red{color:var(--m-red)}
+.sheet .grn{color:var(--m-grn)}
+.sheet .lnk{color:#ffb547}
+.sheet .item,.sheet .card{background:var(--m-bg2);border:1px solid var(--m-line);box-shadow:none;border-radius:14px}
+.sheet .item.link:hover,.sheet .card.link:hover{background:#1c1f22;box-shadow:none}
+.sheet .item.link:active,.sheet .card.link:active{background:#212529}
+.sheet .badge{background:rgba(239,143,0,.16);color:#ffb547}
+.sheet .badge.warn{background:rgba(255,107,94,.16);color:#ff8f85}
+.sheet .seg button{background:var(--m-bg2);border-color:var(--m-line);color:#d1d5d8}
+.sheet .seg button.on{background:var(--m-acc);border-color:var(--m-acc);color:var(--m-acc-tx);font-weight:600}
+.sheet .noimg,.sheet .imgbox img,.sheet .imgbox .noimg{background:var(--m-bg2);border:1px solid var(--m-line);color:var(--m-mut)}
+.sheet .padd{background:var(--m-bg2);border-color:var(--m-line);color:var(--m-mut)}
+.sheet .pthumb{background:var(--m-bg2)}
+.sheet .distbox,.sheet .waitbox,.sheet .warnbox{background:rgba(239,143,0,.12);color:#ffb547}
+.sheet .distbox small{color:#ffb547}
+.sheet .sk-av,.sheet .sk-l{background:linear-gradient(90deg,#26292d 25%,#31353a 37%,#26292d 63%);background-size:400px 100%}
+.sheet .dlist>div,.sheet .hb-track{border-color:var(--m-line)}
+
+/* Import Excel */
+.sheet .imp-sum>div{background:var(--m-bg2);border:1px solid var(--m-line);border-radius:14px;padding:10px 4px}
+.sheet .imp-sum small{color:var(--m-mut)}
+.sheet .imp-errs{background:var(--m-bg2);border-color:var(--m-line);border-radius:14px}
+.sheet .imp-err{border-color:var(--m-line)}
+.sheet .imp-note,.sheet .imp-file{color:var(--m-mut)}
+
+/* Hộp xác nhận */
+.dlg-bg{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,11,12,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fadein .15s ease-out}
+.dlg{width:100%;max-width:380px;border-radius:24px;padding:28px 24px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55);animation:pop .18s ease-out}
+.dlg-ico{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;background:rgba(239,143,0,.16);color:var(--m-acc)}
+.dlg-ico.dan{background:rgba(255,107,94,.16);color:var(--m-red)}
+.dlg h2{margin:0 0 8px;font-size:20px;font-weight:600}
+.dlg p{margin:0 0 22px;color:var(--m-mut);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.dlg .acts{display:flex;gap:10px;margin:0}
+.dlg .acts .btn{flex:1 1 0;padding:0 8px}
+
+/* Bản đồ chọn vị trí */
+.mapov{background:var(--m-bg);color:var(--m-tx)}
+.maptop{background:var(--m-bg);border-bottom:1px solid var(--m-line)}
+.maptop input{background:var(--m-bg2);color:#fff;border:1px solid var(--m-line);border-radius:12px}
+.maptop .btn{background:var(--m-acc);color:var(--m-acc-tx);border-radius:12px}
+.mapx{background:var(--m-line)}
+.maplist{background:var(--m-bg);border-color:var(--m-line)}
+.maplist .item{background:var(--m-bg2);color:#fff;border:1px solid var(--m-line);box-shadow:none}
+.mapnote{background:rgba(239,143,0,.14);color:#ffb547}
+.mapbottom{background:var(--m-bg);border-color:var(--m-line)}
+.mapbottom .btn{background:var(--m-acc);color:var(--m-acc-tx);border-radius:12px;font-weight:600}
+
+@media (min-width:900px){
+  .sheet{max-width:600px;border-radius:24px;padding:28px 32px 30px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .sheet h2{font-size:22px;margin:0 44px 20px 0}
+  .sheet-x{top:22px;right:22px}
+  .sheet .acts{margin-top:22px}
+}
+.sheet .line{grid-template-columns:minmax(0,1fr) 72px 112px 42px;gap:8px}
+.sheet .line input,.sheet .line select{padding:0 10px;margin-bottom:8px}
+.sheet .line>button.btn.sm{height:46px;width:42px;border-radius:12px}

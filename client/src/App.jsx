@@ -9,6 +9,7 @@ import Debts from './views/Debts.jsx'
 import Products from './views/Products.jsx'
 import DebugBox from './components/DebugBox.jsx'
 import LoadingLayer from './components/LoadingLayer.jsx'
+import ConfirmDialog from './components/ConfirmDialog.jsx'
 import Sheet from './components/Sheet.jsx'
 import OrderImport from './components/OrderImport.jsx'
 import ProductImport from './components/ProductImport.jsx'
@@ -77,8 +78,12 @@ export default function App() {
     }
   }
   // Chỉ nút đăng xuất cần xác nhận; hết phiên (401) thì đăng xuất ngay
-  const askLogout = () => {
-    if (confirm('Bạn có chắc muốn đăng xuất?')) logout()
+  // Hộp xác nhận dùng chung: ask('Nội dung', { title, ok, danger }) trả về Promise<boolean>
+  const [dlg, setDlg] = useState(null)
+  const ask = useCallback((message, opts = {}) => new Promise((res) => setDlg({ message, ...opts, res })), [])
+  const answer = useCallback((v) => setDlg((d) => (d?.res(v), null)), [])
+  const askLogout = async () => {
+    if (await ask('Bạn có chắc muốn đăng xuất?', { title: 'Đăng xuất', ok: 'Đăng xuất' })) logout()
   }
 
   // Bàn phím ảo: theo dõi vùng nhìn thấy thật (visualViewport) để biểu mẫu / sheet không bị bàn phím che
@@ -152,6 +157,7 @@ export default function App() {
       },
       reload: () => setRev((r) => r + 1),
       toast,
+      ask,
       goTab: setTab,
       /** Mở một sheet; `render(close)` trả về nội dung. */
       openSheet: (render) => {
@@ -169,7 +175,7 @@ export default function App() {
         }
       }
     }),
-    [rev, period, ord, toast]
+    [rev, period, ord, toast, ask]
   )
 
   if (!authed) {
@@ -239,6 +245,7 @@ export default function App() {
       {sheets.map((s) => (
         <Sheet key={s.id} onClose={s.close}>{s.node}</Sheet>
       ))}
+      {dlg && <ConfirmDialog {...dlg} onResult={answer} />}
       <LoadingLayer />
       {DEBUG && <DebugBox />}
       {toastMsg && <div className="toast">{toastMsg}</div>}

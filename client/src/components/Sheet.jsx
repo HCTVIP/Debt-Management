@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
- * Bottom sheet kiểu Facebook: trượt lên, có thanh nắm, kéo xuống để đóng, bấm nền mờ để đóng.
+ * Hộp thoại: trên điện thoại trượt từ dưới lên (có thanh nắm, kéo xuống để đóng),
+ * trên máy tính hiện giữa màn hình. Có nút ✕, phím Esc và bấm nền mờ để đóng.
  */
 export default function Sheet({ onClose, children }) {
   const [closing, setClosing] = useState(false)
@@ -12,6 +13,20 @@ export default function Sheet({ onClose, children }) {
     setClosing(true)
     setTimeout(onClose, 180)
   }
+  // Esc đóng hộp thoại trên cùng (hộp xác nhận tự xử lý Esc của nó trước)
+  const closeRef = useRef(close)
+  closeRef.current = close
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || document.querySelector('.dlg-bg')) return
+      const all = document.querySelectorAll('.sheet-bg')
+      if (all[all.length - 1] === bgRef.current) closeRef.current()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
+  const bgRef = useRef()
+
   const down = (e) => (start.current = e.touches[0].clientY)
   const move = (e) => {
     if (start.current == null) return
@@ -23,11 +38,12 @@ export default function Sheet({ onClose, children }) {
     start.current = null
   }
   return (
-    <div className={'sheet-bg' + (closing ? ' closing' : '')} onClick={(e) => e.target === e.currentTarget && close()}>
-      <div className="sheet" style={dy ? { transform: `translateY(${dy}px)`, transition: 'none' } : undefined}>
+    <div ref={bgRef} className={'sheet-bg' + (closing ? ' closing' : '')} onClick={(e) => e.target === e.currentTarget && close()}>
+      <div className="sheet" role="dialog" aria-modal="true" style={dy ? { transform: `translateY(${dy}px)`, transition: 'none' } : undefined}>
         <div className="grabber" onTouchStart={down} onTouchMove={move} onTouchEnd={up}>
           <span />
         </div>
+        <button type="button" className="sheet-x" onClick={close} aria-label="Đóng">✕</button>
         {children}
       </div>
     </div>

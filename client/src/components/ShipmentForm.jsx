@@ -22,7 +22,7 @@ const hasLL = (p) => p.lat != null && p.lng != null && p.lat !== '' && p.lng !==
 
 /** Thêm / sửa một chuyến xe: đơn hàng, xe, điểm nhận và điểm giao (Google Maps), khoảng cách, ảnh xác nhận giao hàng. */
 export default function ShipmentForm({ shipment, order, close }) {
-  const { run, reload, toast } = useApp()
+  const { run, reload, toast, ask } = useApp()
   const { openOrder, openPartner } = useLinks()
   const s = shipment || {}
   const [f, setF] = useState({ ship_date: s.ship_date || today(), vehicle: s.vehicle || '', driver: s.driver || '', fee: s.fee ?? 0, status: s.status || 'pending', note: s.note || '' })
@@ -110,7 +110,7 @@ export default function ShipmentForm({ shipment, order, close }) {
     reload()
   })
   const del = run(async () => {
-    if (!confirm('Xoá chuyến xe này?')) return
+    if (!(await ask('Xoá chuyến xe này?', { ok: 'Xoá', danger: true }))) return
     await api('/shipments/' + s.id, 'DELETE')
     close()
     reload()

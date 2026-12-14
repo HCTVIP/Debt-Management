@@ -4,7 +4,7 @@ import { useApp } from '../ctx'
 import { Input, Textarea } from './Fields.jsx'
 
 export default function PartnerForm({ partner, close }) {
-  const { run, reload } = useApp()
+  const { run, reload, ask } = useApp()
   const p = partner || {}
   const [f, setF] = useState({ name: p.name || '', phone: p.phone || '', address: p.address || '', note: p.note || '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
@@ -15,7 +15,7 @@ export default function PartnerForm({ partner, close }) {
     reload()
   })
   const del = run(async () => {
-    if (!confirm('Xoá khách hàng này?')) return
+    if (!(await ask('Xoá khách hàng này?', { ok: 'Xoá', danger: true }))) return
     await api('/partners/' + p.id, 'DELETE')
     close()
     reload()

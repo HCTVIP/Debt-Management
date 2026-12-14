@@ -10,7 +10,7 @@ const CATEGORIES = ['Xăng dầu', 'Lương', 'Sửa xe', 'Điện nước', 'V�
 
 /** Thêm / sửa một khoản thu khác hoặc chi. */
 export default function CashForm({ entry, close }) {
-  const { run, reload } = useApp()
+  const { run, reload, ask } = useApp()
   const e0 = entry || {}
   const [f, setF] = useState({ kind: e0.kind || 'out', amount: e0.amount || '', entry_date: e0.date || today(), category: e0.category || '', note: e0.note || '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
@@ -21,7 +21,7 @@ export default function CashForm({ entry, close }) {
     reload()
   })
   const del = run(async () => {
-    if (!confirm('Xoá khoản này?')) return
+    if (!(await ask('Xoá khoản này?', { ok: 'Xoá', danger: true }))) return
     await api('/cashflow/' + e0.id, 'DELETE')
     close()
     reload()

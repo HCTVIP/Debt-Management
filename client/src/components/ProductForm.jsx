@@ -5,7 +5,7 @@ import { resizeImage } from '../utils'
 import { Input } from './Fields.jsx'
 
 export default function ProductForm({ product, close }) {
-  const { run, reload } = useApp()
+  const { run, reload, ask } = useApp()
   const p = product || {}
   const [f, setF] = useState({
     name: p.name || '',
@@ -47,7 +47,7 @@ export default function ProductForm({ product, close }) {
     reload()
   })
   const del = run(async () => {
-    if (!confirm('Xoá hàng hóa này?')) return
+    if (!(await ask('Xoá hàng hóa này?', { ok: 'Xoá', danger: true }))) return
     await api('/products/' + p.id, 'DELETE')
     close()
     reload()
