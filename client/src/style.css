@@ -584,3 +584,80 @@ button.btn:disabled{opacity:.5}
 .sheet .line{grid-template-columns:minmax(0,1fr) 72px 112px 42px;gap:8px}
 .sheet .line input,.sheet .line select{padding:0 10px;margin-bottom:8px}
 .sheet .line>button.btn.sm{height:46px;width:42px;border-radius:12px}
+
+/* ===================================================================
+   Màn hình chính theo thiết kế Figma: nền tối #131517, thẻ #191B1D,
+   viền #313539, điểm nhấn màu cam #EF8F00 (thay cho đỏ/vàng cũ).
+   =================================================================== */
+:root{--pri:#ef8f00;--acc:#ef8f00;--dark:#191b1d;--bg:#131517;--card:#191b1d;--tx:#fff;--mut:#9ca3a8;--bd:#2c3034;--red:#ff6b5e;--grn:#4ade80;color-scheme:dark}
+body,.app{background:var(--bg);color:var(--tx)}
+header.top{background:#191b1d;border-bottom:1px solid var(--bd)}
+header.top h1{font-weight:700}
+.brandmark{background:var(--acc);color:#131517}
+.iconbtn,.hexport{background:#2c3034;color:#e5e7e9}
+.iconbtn:active,.hexport:active{background:#3b4045}
+nav.tabs{background:#191b1d;border-top:1px solid var(--bd);box-shadow:none}
+nav.tabs button:active{background:#212529}
+nav.tabs button.on{color:var(--pri)}
+nav.tabs button.on::before{background:var(--pri)}
+.pfilters{background:var(--bg);box-shadow:0 4px 8px -6px rgba(0,0,0,.6)}
+
+/* Thẻ, dòng danh sách */
+.card,.item,.pcard{background:var(--card);border:1px solid #26292d;box-shadow:none}
+.item.link:active,.pcard.link:active,.card.link:active{background:#212529}
+.item .t,.pinfo .t{color:#fff}
+.badge{background:rgba(239,143,0,.16);color:#ffb547}
+.badge.warn{background:rgba(255,107,94,.16);color:#ff8f85}
+.chip,.waitbox,.distbox,.mapnote,.warnbox{background:rgba(239,143,0,.12);color:#ffb547}
+.chip button,.waitbox button{background:rgba(255,255,255,.1)}
+.lnk{color:#ffb547}
+.state,.empty{color:var(--mut)}
+
+/* Ô nhập, ô chọn ngày, nhóm tìm kiếm, nút */
+input,select,textarea,.dfield,.fgroup,.fgroup input,.fgroup select{background-color:#131517;color:#fff;border-color:var(--bd)}
+.fgroup{background:#131517}
+input::placeholder,textarea::placeholder,.dfield .ph{color:#6b7177}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(239,143,0,.2)}
+.fgroup:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(239,143,0,.2)}
+.fgroup input:focus,.fgroup select:focus{box-shadow:none}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%239ca3a8' stroke-width='2'/></svg>")}
+option{background:#131517;color:#fff}
+.dfield svg{color:var(--acc)}
+.fx{background:#3d4247;color:#d1d5d8}
+button.btn,a.btn{background:var(--acc);color:#131517;font-weight:600}
+button.btn.sec,a.btn.sec{background:var(--bd);color:#fff}
+button.btn.dan{background:rgba(255,107,94,.14);color:#ff8f85;box-shadow:inset 0 0 0 1px rgba(255,107,94,.45)}
+.frow .btn{border-radius:0}
+.seg button{background:#131517;border-color:var(--bd);color:#d1d5d8}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#131517;font-weight:600}
+.fab{background:var(--acc);color:#131517;box-shadow:0 6px 18px rgba(239,143,0,.35)}
+.toast{background:#2c3034;color:#fff;border:1px solid #3b4045}
+.blocker{background:rgba(0,0,0,.45)}
+.blockbox{background:#2c3034}
+
+/* Ảnh, thanh tiến độ, khung chờ */
+.noimg,.pcard img,.pcard .noimg,.imgbox img,.imgbox .noimg,.pthumb{background:#131517;color:var(--mut)}
+.imgbox img,.imgbox .noimg{border-color:var(--bd)}
+.padd{background:#131517;border-color:#3b4045}
+.hb-track,.hb-name em{background:#26292d}
+.sk-av,.sk-l{background:linear-gradient(90deg,#26292d 25%,#31353a 37%,#26292d 63%);background-size:400px 100%}
+.cashdot{color:#131517}
+.imp-sum>div{background:#131517}
+.grabber span{background:#3b4045}
+
+/* Màn đăng nhập */
+.loginwrap{background:radial-gradient(circle at 15% 12%,rgba(239,143,0,.22) 0,transparent 36%),radial-gradient(circle at 90% 88%,rgba(239,143,0,.14) 0,transparent 40%),#131517}
+.login{background:#191b1d;border:1px solid var(--bd);border-top:3px solid var(--acc);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.login h1{color:#fff}
+.brand{color:#fff}
+.brand .logo{background:var(--acc);color:#131517}
+.eye{color:var(--mut)}
+
+@media (min-width:900px){
+  nav.tabs{border-right:1px solid var(--bd);background:#16181a}
+  nav.tabs button.on{background:rgba(239,143,0,.14);color:#ffb547}
+  nav.tabs button:hover:not(.on){background:#212529}
+  .item.link:hover,.card.link:hover{background:#1f2326;box-shadow:none;border-color:#3b4045}
+  .pcard.link:hover{box-shadow:0 8px 22px rgba(0,0,0,.45);border-color:#3b4045}
+  .hexport:hover,.iconbtn:hover{background:#3b4045}
+}

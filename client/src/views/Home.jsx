@@ -12,9 +12,9 @@ export default function Home() {
   const d = st.data?.[0]
   const hasSpent = d && d.spent > 0
   const bars = [
-    { key: 'sold', label: 'Bán hàng', color: '#c4161c' },
-    { key: 'collected', label: 'Đã thu', color: '#16a34a' },
-    ...(hasSpent ? [{ key: 'spent', label: 'Chi', color: '#eeb919' }] : [])
+    { key: 'sold', label: 'Bán hàng', color: '#ef8f00' },
+    { key: 'collected', label: 'Đã thu', color: '#4ade80' },
+    ...(hasSpent ? [{ key: 'spent', label: 'Chi', color: '#ff6b5e' }] : [])
   ]
   const paid = d ? Math.max(0, d.sold - d.receivable) : 0
   return (
@@ -39,8 +39,8 @@ export default function Home() {
             <h3 className="ctitle">Tỷ lệ thu tiền của các đơn trong kỳ</h3>
             <Donut
               parts={[
-                { label: 'Đã thu', value: paid, color: '#16a34a' },
-                { label: 'Còn nợ', value: d.receivable, color: '#c4161c' }
+                { label: 'Đã thu', value: paid, color: '#4ade80' },
+                { label: 'Còn nợ', value: d.receivable, color: '#ef8f00' }
               ]}
               center={d.sold > 0 ? Math.round((paid / d.sold) * 100) + '%' : '0%'}
               sub={'của ' + short(d.sold)}
@@ -54,7 +54,7 @@ export default function Home() {
 
           <div className="card">
             <h3 className="ctitle">Top 5 hàng hóa (doanh thu)</h3>
-            <HBar rows={d.top_products} color="#eeb919" />
+            <HBar rows={d.top_products} color="#ef8f00" />
           </div>
         </>
       )}

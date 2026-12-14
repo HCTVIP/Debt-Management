@@ -42,8 +42,8 @@ export function BarChart({ data, series, group }) {
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Biểu đồ cột">
         {[0, 0.25, 0.5, 0.75, 1].map((t) => (
           <g key={t}>
-            <line x1={L} x2={W - R} y1={y(max * t)} y2={y(max * t)} stroke="#e5e7eb" strokeWidth="1" />
-            <text x={L - 4} y={y(max * t) + 3} fontSize="9" textAnchor="end" fill="#6b7280">{short(max * t)}</text>
+            <line x1={L} x2={W - R} y1={y(max * t)} y2={y(max * t)} stroke="#313539" strokeWidth="1" />
+            <text x={L - 4} y={y(max * t) + 3} fontSize="9" textAnchor="end" fill="#9ca3a8">{short(max * t)}</text>
           </g>
         ))}
         {data.map((d, i) => {
@@ -55,7 +55,7 @@ export function BarChart({ data, series, group }) {
                 return v > 0 ? <rect key={s.key} x={x0 + j * bw} y={y(v)} width={bw - 1} height={T + ih - y(v)} rx="2" fill={s.color} /> : null
               })}
               {(i % step === 0 || i === data.length - 1) && (
-                <text x={L + i * gw + gw / 2} y={H - 7} fontSize="9" textAnchor="middle" fill="#6b7280">{labelOf(d.key, group)}</text>
+                <text x={L + i * gw + gw / 2} y={H - 7} fontSize="9" textAnchor="middle" fill="#9ca3a8">{labelOf(d.key, group)}</text>
               )}
             </g>
           )
@@ -83,7 +83,7 @@ export function Donut({ parts, center, sub }) {
   return (
     <div className="donut">
       <svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Biểu đồ tròn">
-        <circle cx="70" cy="70" r={r} fill="none" stroke="#eef0f2" strokeWidth="20" />
+        <circle cx="70" cy="70" r={r} fill="none" stroke="#26292d" strokeWidth="20" />
         {total > 0 &&
           parts.map((p) => {
             const len = (p.value / total) * c
@@ -104,8 +104,8 @@ export function Donut({ parts, center, sub }) {
             acc += len
             return el
           })}
-        <text x="70" y="68" textAnchor="middle" fontSize="20" fontWeight="700" fill="#1f2937">{center}</text>
-        <text x="70" y="86" textAnchor="middle" fontSize="10" fill="#6b7280">{sub}</text>
+        <text x="70" y="68" textAnchor="middle" fontSize="20" fontWeight="700" fill="#ffffff">{center}</text>
+        <text x="70" y="86" textAnchor="middle" fontSize="10" fill="#9ca3a8">{sub}</text>
       </svg>
       <div className="dlist">
         {parts.map((p) => (
