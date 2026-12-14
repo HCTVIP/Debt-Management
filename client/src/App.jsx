@@ -10,7 +10,8 @@ import Products from './views/Products.jsx'
 import DebugBox from './components/DebugBox.jsx'
 import LoadingLayer from './components/LoadingLayer.jsx'
 import Sheet from './components/Sheet.jsx'
-import { IconDownload, IconLogout } from './components/icons.jsx'
+import ProductImport from './components/ProductImport.jsx'
+import { IconDownload, IconLogout, IconUpload } from './components/icons.jsx'
 import Customers from './views/Customers.jsx'
 import Shipments from './views/Shipments.jsx'
 
@@ -195,6 +196,12 @@ export default function App() {
             <button className="hexport" onClick={exportExcel} aria-label="Xuất Excel theo bộ lọc" title="Xuất Excel theo bộ lọc">
               <IconDownload />
               Xuất Excel
+            </button>
+          )}
+          {tab === 'products' && (
+            <button className="hexport" onClick={() => ctx.openSheet((close) => <ProductImport close={close} />)} aria-label="Import hàng hóa từ Excel" title="Import hàng hóa từ Excel">
+              <IconUpload />
+              Import Excel
             </button>
           )}
           <button className="iconbtn" onClick={askLogout} aria-label="Đăng xuất" title="Đăng xuất">

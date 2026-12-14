@@ -13,6 +13,7 @@ import { createAuth, credentialsMatch } from './lib/auth.js'
 import { dbError, describeError } from './lib/errors.js'
 import { createFailureTracker, createLimiter } from './lib/limiter.js'
 import { resolveMapsLink } from './lib/mapsGuard.js'
+import { IMPORT_MAX_FILE, buildTemplate, insertProducts, readWorkbook, validateRows } from './lib/productImport.js'
 import { addDay, inPeriod, isDate, period } from './lib/period.js'
 
 const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, APP_PASSWORD, TOKEN_SECRET, APP_USERNAME = 'admin', GOOGLE_MAPS_API_KEY, GOOGLE_MAPS_BROWSER_KEY, PORT = 3000 } = process.env
@@ -73,6 +74,7 @@ app.use('/api', createLimiter({ max: 600, windowMs: 60e3 }))
 // Body JSON chỉ được đọc SAU khi đã xác thực (người chưa đăng nhập không buộc server parse tới 3 MB)
 app.use('/api/products/:id/image', express.json({ limit: '3mb' })) // ảnh base64 đã thu nhỏ ở trình duyệt
 app.use('/api/shipments/:id/proofs', express.json({ limit: '3mb' }))
+app.use('/api/import', createLimiter({ max: 20, windowMs: 60e3 }), express.json({ limit: '3mb' })) // file Excel gửi dạng base64 (≤ 2 MB)
 app.use('/api', express.json({ limit: '200kb' }))
 
 const wrap = (fn) => async (req, res) => {
@@ -141,6 +143,32 @@ app.delete('/api/products/:id/image', wrap(async (req) => {
   needUuid(req.params.id)
   const { error } = await db.storage.from(BUCKET).remove([req.params.id])
   if (error) throw new Error(error.message)
+}))
+
+// ---- Import hàng hóa từ Excel (.xlsx) ----
+// Server đọc và kiểm tra lại toàn bộ file, không tin kết quả kiểm tra ở trình duyệt.
+// confirm=false: chỉ xem trước (không ghi). confirm=true: ghi các dòng hợp lệ, dòng lỗi bị bỏ qua.
+app.get('/api/import/products/template', async (req, res) => {
+  try {
+    const file = await buildTemplate()
+    res.set({ 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': 'attachment; filename="mau-nhap-hang-hoa.xlsx"' })
+    res.send(file)
+  } catch (e) {
+    sendError(req, res, e)
+  }
+})
+app.post('/api/import/products', wrap(async (req) => {
+  const b64 = String(req.body?.file || '')
+  if (!b64 || b64.length > Math.ceil((IMPORT_MAX_FILE * 4) / 3) + 8 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) throw new Error('File không hợp lệ hoặc quá lớn (tối đa 2MB)')
+  const buf = Buffer.from(b64, 'base64')
+  if (buf.length < 4 || buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error('Đây không phải file Excel .xlsx') // .xlsx là file zip, bắt đầu bằng "PK"
+  const { rows } = await readWorkbook(buf)
+  const existing = (await fetchAll(() => db.from('products').select('name').order('id'))).map((r) => r.name)
+  const { valid, errors } = validateRows(rows, existing)
+  const total = rows.length
+  if (req.body?.confirm !== true) return { dryRun: true, total, valid: valid.length, errors, preview: valid.slice(0, 5) }
+  const { saved, failed } = await insertProducts(db, valid)
+  return { dryRun: false, total, saved, errors: [...errors, ...failed].sort((a, b) => a.line - b.line) }
 }))
 
 const crud = (route, table, fields, order, validate) => {

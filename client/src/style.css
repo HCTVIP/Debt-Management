@@ -370,3 +370,15 @@ html,body,#root{height:100%}
 html.kb .loginwrap{bottom:auto;top:var(--vvt,0px);height:var(--vvh,100%)}
 /* Nút mắt canh giữa ô mật khẩu theo chiều dọc (lề của ô nhập có thể tràn ra ngoài khung nên không dùng top cố định) */
 .pwfield .eye{top:50%;transform:translateY(-50%)}
+
+/* Import Excel hàng hóa */
+.imp-file{font-size:13px;overflow-wrap:anywhere}
+.imp-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px;text-align:center}
+.imp-sum>div{background:var(--bg);border-radius:10px;padding:8px 4px}
+.imp-sum b{display:block;font-size:20px}
+.imp-sum small{color:var(--mut)}
+.imp-errs{max-height:34dvh;overflow-y:auto;border:1px solid var(--bd);border-radius:10px}
+.imp-err{padding:8px 10px;border-bottom:1px solid var(--bd);font-size:13px;overflow-wrap:anywhere}
+.imp-err:last-child{border-bottom:0}
+.imp-note{font-size:13px;margin-top:8px;overflow-wrap:anywhere}
+button.btn:disabled{opacity:.5}
