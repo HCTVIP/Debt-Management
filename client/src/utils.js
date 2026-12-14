@@ -5,13 +5,13 @@ export const dt = (d) => (d ? d.split('-').reverse().join('/') : '---')
 const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 export const today = () => iso(new Date())
 
-/** Kỳ lọc mặc định: từ đầu tháng này đến hôm nay. */
+/** Kỳ lọc mặc định: từ 01/01 của năm hiện tại đến hôm nay. */
 export const defaultPeriod = () => {
   const n = new Date()
-  return { from: iso(new Date(n.getFullYear(), n.getMonth(), 1)), to: iso(n) }
+  return { from: iso(new Date(n.getFullYear(), 0, 1)), to: iso(n) }
 }
 
-/** Mỗi lần mở app luôn bắt đầu từ đầu tháng hiện tại đến hôm nay (không nhớ bộ lọc lần trước). */
+/** Mỗi lần mở app luôn bắt đầu từ đầu năm hiện tại đến hôm nay (không nhớ bộ lọc lần trước). */
 export const loadPeriod = () => defaultPeriod()
 
 export const periodQS = (p) => [p.from && 'from=' + p.from, p.to && 'to=' + p.to].filter(Boolean).join('&')
