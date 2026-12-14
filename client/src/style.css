@@ -715,3 +715,14 @@ header.top{justify-content:flex-start;gap:12px}
   .drow.withbtn .btn{padding:0 12px}
   .drow.withbtn .btn.act{padding:0 11px}
 }
+
+/* Không còn header: trên điện thoại chỉ chừa vùng an toàn (tai thỏ), trên máy tính logo nằm đầu menu trái */
+.app{padding-top:env(safe-area-inset-top)}
+.sidebrand{display:none}
+@media (min-width:900px){
+  .app{padding-top:0;grid-template-rows:minmax(0,1fr)}
+  nav.tabs{grid-row:1}
+  main{grid-row:1}
+  .sidebrand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px;margin-bottom:8px;border-bottom:1px solid var(--bd);font-weight:700;font-size:15px;line-height:1.25;color:#fff}
+  .sidebrand img{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;padding:1px;object-fit:contain}
+}

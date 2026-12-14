@@ -211,15 +211,17 @@ export default function App() {
     <Ctx.Provider value={ctx}>
       {/* Header và thanh tab cố định; chỉ vùng <main> cuộn */}
       <div className="app">
-        <header className="top">
-          <img className="brandimg" src="/logo-longtho.png" alt="Long Thọ" width="30" height="30" />
-          {/* Không hiện tên tab trên header; vẫn giữ tiêu đề ẩn cho trình đọc màn hình */}
-          <h1 className="sr-only">{title}</h1>
-        </header>
+        {/* Không có header; vẫn giữ tiêu đề ẩn cho trình đọc màn hình */}
+        <h1 className="sr-only">{title}</h1>
         <main>
           <View key={tab} />
         </main>
         <nav className="tabs">
+          {/* Logo + tên chỉ hiện ở menu trái trên máy tính */}
+          <div className="sidebrand">
+            <img src="/logo-longtho.png" alt="" width="40" height="40" />
+            <span>Quản lý công nợ</span>
+          </div>
           {TABS.map(([k, icon, label]) => (
             <button
               key={k}
