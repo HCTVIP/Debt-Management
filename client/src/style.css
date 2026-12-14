@@ -686,3 +686,32 @@ header.top{min-height:calc(64px + env(safe-area-inset-top));padding-top:calc(env
   .item.link:hover,.card.link:hover{background:#2d3338;border-color:#4a525a}
   .pcard.link:hover{border-color:#4a525a}
 }
+
+/* Nút Import / Xuất Excel cạnh nút Tìm; điện thoại hẹp chỉ hiện biểu tượng */
+.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.act svg{flex:none}
+.frow .btn.act{border-left:1px solid var(--bd);background:#30363c}
+.drow.withbtn{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
+@media (max-width:479px){.act .lbl{display:none}.act{padding:0 14px}}
+@media (min-width:900px){
+  .pfilters .drow.withbtn{flex:0 1 680px}
+  .pfilters .btn.act{height:38px;font-size:14px}
+  .pfilters .drow .btn.act{margin:0 0 10px}
+}
+
+/* Tab Cá nhân */
+.prof{text-align:center;padding:24px 16px}
+.prof-av{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;background:var(--acc);color:#131517;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.prof-name{font-size:20px;font-weight:600;margin-bottom:4px}
+.prof .row,.prof+.card .row{padding:8px 0}
+.prof-out{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:6px}
+@media (min-width:900px){.plist .prof,.plist .prof~*{max-width:560px}}
+header.top{justify-content:flex-start;gap:12px}
+/* 7 tab ở thanh dưới điện thoại: chữ nhỏ hơn để không dính nhau */
+@media (max-width:479px){nav.tabs button{font-size:9.5px;letter-spacing:-.15px;padding:0}nav.tabs button .emo{font-size:18px}}
+@media (max-width:479px){
+  .drow.withbtn{gap:6px}
+  .drow.withbtn .dfield{font-size:12.5px;padding:0 7px;gap:4px}
+  .drow.withbtn .btn{padding:0 12px}
+  .drow.withbtn .btn.act{padding:0 11px}
+}

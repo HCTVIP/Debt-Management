@@ -30,6 +30,14 @@ export function useDateDraft() {
  * - Không có ô tìm thì nút Tìm nằm cạnh hai ô ngày.
  */
 export default function FilterBar({ placeholder, q, setQ, dates, onSubmit, children }) {
+  const { tabAction } = useApp()
+  // Nút Import / Xuất Excel của tab: nằm ngay cạnh nút Tìm
+  const extra = tabAction && (
+    <button type="button" className="btn sec act" onClick={tabAction.onClick} aria-label={tabAction.title} title={tabAction.title}>
+      {tabAction.icon}
+      <span className="lbl">{tabAction.label}</span>
+    </button>
+  )
   return (
     <form
       onSubmit={(e) => {
@@ -42,6 +50,7 @@ export default function FilterBar({ placeholder, q, setQ, dates, onSubmit, child
           <div className="frow">
             <Input placeholder={placeholder} value={q} onChange={(e) => setQ(e.target.value)} />
             <button className="btn">Tìm</button>
+            {extra}
           </div>
         </div>
       )}
@@ -51,6 +60,7 @@ export default function FilterBar({ placeholder, q, setQ, dates, onSubmit, child
           <DateInput value={dates.from} display={dates.from ? 'Từ ' + dt(dates.from) : ''} placeholder="Từ ngày" onChange={dates.setFrom} />
           <DateInput value={dates.to} display={dates.to ? 'Đến ' + dt(dates.to) : ''} placeholder="Đến ngày" onChange={dates.setTo} />
           {!placeholder && <button className="btn">Tìm</button>}
+          {!placeholder && extra}
         </div>
       )}
     </form>

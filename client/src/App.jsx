@@ -13,7 +13,8 @@ import ConfirmDialog from './components/ConfirmDialog.jsx'
 import Sheet from './components/Sheet.jsx'
 import OrderImport from './components/OrderImport.jsx'
 import ProductImport from './components/ProductImport.jsx'
-import { IconDownload, IconLogout, IconUpload } from './components/icons.jsx'
+import { IconDownload, IconUpload } from './components/icons.jsx'
+import Profile from './views/Profile.jsx'
 import Customers from './views/Customers.jsx'
 import Shipments from './views/Shipments.jsx'
 
@@ -23,7 +24,8 @@ const TABS = [
   ['shipping', '🚚', 'Vận chuyển', Shipments],
   ['debts', '💰', 'Công nợ', Debts],
   ['products', '📦', 'Hàng hóa', Products],
-  ['customers', '👥', 'Khách hàng', Customers]
+  ['customers', '👥', 'Khách hàng', Customers],
+  ['me', '👤', 'Cá nhân', Profile]
 ]
 
 // Tab có nút Import Excel trên thanh trên cùng
@@ -76,6 +78,12 @@ export default function App() {
     } catch (e) {
       toast(e.message)
     }
+  }
+  // Hành động theo tab: Tổng quan xuất Excel; Đơn hàng / Hàng hóa import Excel
+  const tabAction = (t) => {
+    if (t === 'home') return { label: 'Xuất Excel', title: 'Xuất Excel theo bộ lọc', icon: <IconDownload />, onClick: exportExcel }
+    if (IMPORTS[t]) return { label: 'Import Excel', title: IMPORTS[t].label, icon: <IconUpload />, onClick: () => ctx.openSheet(IMPORTS[t].render) }
+    return null
   }
   // Chỉ nút đăng xuất cần xác nhận; hết phiên (401) thì đăng xuất ngay
   // Hộp xác nhận dùng chung: ask('Nội dung', { title, ok, danger }) trả về Promise<boolean>
@@ -158,6 +166,9 @@ export default function App() {
       reload: () => setRev((r) => r + 1),
       toast,
       ask,
+      logout: askLogout,
+      // Nút Import / Xuất Excel của tab đang mở: hiện cạnh nút Tìm trong khối lọc
+      tabAction: tabAction(tab),
       goTab: setTab,
       /** Mở một sheet; `render(close)` trả về nội dung. */
       openSheet: (render) => {
@@ -175,7 +186,7 @@ export default function App() {
         }
       }
     }),
-    [rev, period, ord, toast, ask]
+    [rev, period, ord, toast, ask, tab]
   )
 
   if (!authed) {
@@ -204,22 +215,6 @@ export default function App() {
           <img className="brandimg" src="/logo-longtho.png" alt="Long Thọ" width="30" height="30" />
           {/* Không hiện tên tab trên header; vẫn giữ tiêu đề ẩn cho trình đọc màn hình */}
           <h1 className="sr-only">{title}</h1>
-          <span className="hspacer" />
-          {tab === 'home' && (
-            <button className="hexport" onClick={exportExcel} aria-label="Xuất Excel theo bộ lọc" title="Xuất Excel theo bộ lọc">
-              <IconDownload />
-              Xuất Excel
-            </button>
-          )}
-          {IMPORTS[tab] && (
-            <button className="hexport" onClick={() => ctx.openSheet(IMPORTS[tab].render)} aria-label={IMPORTS[tab].label} title={IMPORTS[tab].label}>
-              <IconUpload />
-              Import Excel
-            </button>
-          )}
-          <button className="iconbtn" onClick={askLogout} aria-label="Đăng xuất" title="Đăng xuất">
-            <IconLogout />
-          </button>
         </header>
         <main>
           <View key={tab} />
