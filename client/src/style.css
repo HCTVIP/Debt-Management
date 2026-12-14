@@ -661,3 +661,17 @@ button.btn.dan{background:rgba(255,107,94,.14);color:#ff8f85;box-shadow:inset 0 
   .pcard.link:hover{box-shadow:0 8px 22px rgba(0,0,0,.45);border-color:#3b4045}
   .hexport:hover,.iconbtn:hover{background:#3b4045}
 }
+
+/* Header cao hơn */
+header.top{min-height:calc(64px + env(safe-area-inset-top));padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:12px}
+.brandmark{width:40px;height:40px}
+.brandimg{width:40px;height:40px}
+.iconbtn{width:42px;height:42px}
+.hexport{height:34px}
+@media (min-width:900px){
+  header.top{min-height:76px;padding:14px 28px}
+  .brandimg{width:46px;height:46px}
+  .iconbtn{width:40px;height:40px}
+  .hexport{height:38px;padding:0 16px;font-size:14px}
+  header.top h1.sr-only{font-size:22px}
+}
