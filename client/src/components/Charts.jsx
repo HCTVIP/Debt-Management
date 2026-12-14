@@ -83,7 +83,7 @@ export function Donut({ parts, center, sub }) {
   return (
     <div className="donut">
       <svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Biểu đồ tròn">
-        <circle cx="70" cy="70" r={r} fill="none" stroke="#26292d" strokeWidth="20" />
+        <circle cx="70" cy="70" r={r} fill="none" stroke="#3a4148" strokeWidth="20" />
         {total > 0 &&
           parts.map((p) => {
             const len = (p.value / total) * c

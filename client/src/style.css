@@ -675,3 +675,14 @@ header.top{min-height:calc(64px + env(safe-area-inset-top));padding-top:calc(env
   .hexport{height:38px;padding:0 16px;font-size:14px}
   header.top h1.sr-only{font-size:22px}
 }
+
+/* Block (thẻ, dòng danh sách) sáng hơn nền đen để dễ nhận ra */
+:root{--card:#262b30;--bd:#363c42}
+.card,.item,.pcard{background:var(--card);border:1px solid #394048}
+.item.link:active,.pcard.link:active,.card.link:active{background:#30363c}
+.hb-track,.hb-name em{background:#3a4148}
+.sk-av,.sk-l{background:linear-gradient(90deg,#2f353b 25%,#3b4249 37%,#2f353b 63%);background-size:400px 100%}
+@media (min-width:900px){
+  .item.link:hover,.card.link:hover{background:#2d3338;border-color:#4a525a}
+  .pcard.link:hover{border-color:#4a525a}
+}
