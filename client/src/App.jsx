@@ -10,6 +10,7 @@ import Products from './views/Products.jsx'
 import DebugBox from './components/DebugBox.jsx'
 import LoadingLayer from './components/LoadingLayer.jsx'
 import Sheet from './components/Sheet.jsx'
+import OrderImport from './components/OrderImport.jsx'
 import ProductImport from './components/ProductImport.jsx'
 import { IconDownload, IconLogout, IconUpload } from './components/icons.jsx'
 import Customers from './views/Customers.jsx'
@@ -23,6 +24,12 @@ const TABS = [
   ['products', '📦', 'Hàng hóa', Products],
   ['customers', '👥', 'Khách hàng', Customers]
 ]
+
+// Tab có nút Import Excel trên thanh trên cùng
+const IMPORTS = {
+  orders: { label: 'Import đơn hàng từ Excel', render: (close) => <OrderImport close={close} /> },
+  products: { label: 'Import hàng hóa từ Excel', render: (close) => <ProductImport close={close} /> }
+}
 
 // Mở địa chỉ có ?debug=1 để hiện hộp chẩn đoán kích thước màn hình
 const DEBUG = new URLSearchParams(window.location.search).get('debug') === '1'
@@ -198,8 +205,8 @@ export default function App() {
               Xuất Excel
             </button>
           )}
-          {tab === 'products' && (
-            <button className="hexport" onClick={() => ctx.openSheet((close) => <ProductImport close={close} />)} aria-label="Import hàng hóa từ Excel" title="Import hàng hóa từ Excel">
+          {IMPORTS[tab] && (
+            <button className="hexport" onClick={() => ctx.openSheet(IMPORTS[tab].render)} aria-label={IMPORTS[tab].label} title={IMPORTS[tab].label}>
               <IconUpload />
               Import Excel
             </button>

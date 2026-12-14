@@ -382,3 +382,100 @@ html.kb .loginwrap{bottom:auto;top:var(--vvt,0px);height:var(--vvh,100%)}
 .imp-err:last-child{border-bottom:0}
 .imp-note{font-size:13px;margin-top:8px;overflow-wrap:anywhere}
 button.btn:disabled{opacity:.5}
+
+/* ===================================================================
+   Giao diện WEB (màn hình rộng ≥ 1024px): menu dọc bên trái, nội dung rộng,
+   hộp thoại ở giữa màn hình. Điện thoại / máy tính bảng giữ nguyên bố cục app ở trên.
+   =================================================================== */
+@media (min-width:1024px){
+  /* Khung: header trên cùng, menu trái, nội dung phải */
+  .app{max-width:none;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  header.top{grid-column:1/-1;grid-row:1;padding:8px 24px;gap:12px}
+  .brandimg{width:38px;height:38px}
+  header.top h1.sr-only{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:nowrap;flex:none;font-size:20px;font-weight:700}
+  header.top h1.sr-only::before{content:"Quản lý công nợ  ›  ";font-weight:400;opacity:.8}
+  .hexport{height:34px;padding:0 14px;font-size:13px;border-radius:17px;cursor:pointer}
+  .iconbtn{width:34px;height:34px;cursor:pointer}
+  nav.tabs{grid-column:1;grid-row:2;flex-direction:column;justify-content:flex-start;gap:4px;padding:16px 12px;border-top:0;border-right:1px solid var(--bd);box-shadow:none;overflow-y:auto}
+  nav.tabs button{flex:none;height:46px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 16px;border-radius:10px;font-size:15px;cursor:pointer;transition:background .12s,color .12s}
+  nav.tabs button .emo{font-size:20px}
+  nav.tabs button.on{background:#fdecec;color:var(--pri)}
+  nav.tabs button.on::before{top:10px;bottom:10px;left:0;right:auto;width:4px;height:auto;border-radius:0 4px 4px 0}
+  nav.tabs button:hover:not(.on){background:#f3f4f6}
+  main{grid-column:2;grid-row:2}
+
+  /* Nội dung: rộng tối đa 1120px, căn giữa; thanh lọc và danh sách cùng lề */
+  .pfilters{padding:14px max(24px,calc((100% - 1120px)/2)) 6px}
+  .plist{padding:16px max(24px,calc((100% - 1120px)/2)) 48px}
+  /* Bộ lọc nằm ngang một hàng, ô nhập thoải mái hơn bản điện thoại */
+  .pfilters form{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 14px}
+  .pfilters .fgroup{flex:1 1 360px;max-width:520px;margin-bottom:10px}
+  .pfilters .fgroup input,.pfilters input{height:38px;font-size:14px}
+  .pfilters .frow .btn{height:38px;font-size:14px;padding:0 22px;cursor:pointer}
+  .pfilters .drow{flex:0 1 480px;gap:10px}
+  .pfilters .dfield{height:38px;margin:0 0 10px;font-size:14px;padding:0 12px;border-radius:10px}
+  .pfilters .drow.withbtn .dfield{font-size:14px}
+  .pfilters .drow .btn{height:38px;margin:0 0 10px;font-size:14px;cursor:pointer}
+  .pfilters .seg{flex:1 1 100%;max-width:640px;margin-bottom:10px}
+  .pfilters .seg button{min-height:34px;font-size:13px;cursor:pointer}
+  .chip{font-size:13px;padding:5px 6px 5px 12px}
+
+  /* Danh sách: 2 cột (dòng đơn / chuyến xe), các khối tổng hợp chiếm cả hàng */
+  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-content:start}
+  .plist>:not(.item){grid-column:1/-1}
+  /* Tổng quan: các thẻ biểu đồ xếp 2 cột */
+  .plist>.kpis~.card{grid-column:auto}
+  .card svg[role=img]{max-width:100%}
+  .plist .item.orow{padding:10px 14px;gap:12px;margin-bottom:10px;border-radius:12px}
+  .plist .item.orow .t{font-size:16px}
+  .plist .item.orow .mut,.plist .item.orow small{font-size:13px}
+  .tri{gap:14px;margin-bottom:16px}
+  .tri .card{padding:14px 10px}
+  .tri small{font-size:13px}
+  .tri b{font-size:18px}
+  .card{padding:16px}
+  .card.sum{font-size:15px}
+
+  /* Tổng quan: 5 chỉ số một hàng; thẻ biểu đồ rộng thoải mái */
+  .grid2.kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:6px}
+  .kpis .stat:last-child:nth-child(odd){grid-column:auto}
+  .kpis .stat b{font-size:20px}
+  .ctitle{font-size:16px}
+
+  /* Hàng hóa: lưới thẻ tự chia cột theo bề rộng */
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .plist .pinfo .t{font-size:16px}
+
+  /* Rê chuột */
+  .item.link,.pcard.link,.card.link{cursor:pointer}
+  .item.link:hover,.card.link:hover{background:#fafbfc;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  .pcard.link{transition:box-shadow .12s,transform .12s}
+  .pcard.link:hover{box-shadow:0 4px 14px rgba(0,0,0,.14);transform:translateY(-2px)}
+  button.btn:hover:not(:disabled){filter:brightness(1.07)}
+  .hexport:hover,.iconbtn:hover{background:rgba(255,255,255,.32)}
+  .lnk:hover{text-decoration-style:solid}
+
+  /* Nút thêm mới: góc phải dưới của vùng nội dung */
+  .fab{right:32px;bottom:32px;width:56px;height:56px;cursor:pointer}
+  .fab:hover{filter:brightness(1.08)}
+  .toast{bottom:32px}
+
+  /* Hộp thoại (form, import...) ở giữa màn hình thay cho ngăn kéo từ dưới lên */
+  .sheet-bg{align-items:center;background:rgba(17,24,39,.45)}
+  .sheet{max-width:640px;max-height:min(88vh,calc(var(--vvh,100vh) * .9));border-radius:16px;padding:22px 26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:fadein .16s ease-out}
+  .grabber{display:none}
+  .sheet-bg.closing .sheet{transform:scale(.97)}
+  .sheet h2{font-size:19px;margin-bottom:14px}
+  .sheet .btn{cursor:pointer}
+  .acts .btn{flex:0 1 auto;min-width:120px}
+  .acts{justify-content:flex-end}
+  .imp-errs{max-height:30vh}
+
+  /* Bản đồ chọn vị trí: khung vừa phải ở giữa thay vì phủ cả màn hình */
+  .mapov{left:50%;right:auto;width:min(860px,92vw);top:5vh;height:90vh;transform:translateX(-50%);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+}
+
+/* Màn hình rất rộng: nội dung rộng thêm một chút */
+@media (min-width:1500px){
+  .pfilters,.plist{padding-left:max(24px,calc((100% - 1280px)/2));padding-right:max(24px,calc((100% - 1280px)/2))}
+}

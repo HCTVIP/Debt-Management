@@ -13,6 +13,7 @@ import { createAuth, credentialsMatch } from './lib/auth.js'
 import { dbError, describeError } from './lib/errors.js'
 import { createFailureTracker, createLimiter } from './lib/limiter.js'
 import { resolveMapsLink } from './lib/mapsGuard.js'
+import { ORDER_COLUMNS, ORDER_MAX_ORDERS, ORDER_MAX_ROWS, buildOrderTemplate, createOrders, validateOrders } from './lib/orderImport.js'
 import { IMPORT_MAX_FILE, buildTemplate, insertProducts, readWorkbook, validateRows } from './lib/productImport.js'
 import { addDay, inPeriod, isDate, period } from './lib/period.js'
 
@@ -148,26 +149,57 @@ app.delete('/api/products/:id/image', wrap(async (req) => {
 // ---- Import hàng hóa từ Excel (.xlsx) ----
 // Server đọc và kiểm tra lại toàn bộ file, không tin kết quả kiểm tra ở trình duyệt.
 // confirm=false: chỉ xem trước (không ghi). confirm=true: ghi các dòng hợp lệ, dòng lỗi bị bỏ qua.
-app.get('/api/import/products/template', async (req, res) => {
+const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+const sendXlsx = (name, build) => async (req, res) => {
   try {
-    const file = await buildTemplate()
-    res.set({ 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': 'attachment; filename="mau-nhap-hang-hoa.xlsx"' })
+    const file = await build()
+    res.set({ 'Content-Type': XLSX_TYPE, 'Content-Disposition': `attachment; filename="${name}"` })
     res.send(file)
   } catch (e) {
     sendError(req, res, e)
   }
-})
-app.post('/api/import/products', wrap(async (req) => {
+}
+/** File .xlsx gửi lên dạng base64 trong JSON -> Buffer (kiểm tra kích thước, định dạng base64 và chữ ký zip "PK"). */
+const importBuffer = (req) => {
   const b64 = String(req.body?.file || '')
   if (!b64 || b64.length > Math.ceil((IMPORT_MAX_FILE * 4) / 3) + 8 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) throw new Error('File không hợp lệ hoặc quá lớn (tối đa 2MB)')
   const buf = Buffer.from(b64, 'base64')
-  if (buf.length < 4 || buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error('Đây không phải file Excel .xlsx') // .xlsx là file zip, bắt đầu bằng "PK"
-  const { rows } = await readWorkbook(buf)
+  if (buf.length < 4 || buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error('Đây không phải file Excel .xlsx')
+  return buf
+}
+app.get('/api/import/products/template', sendXlsx('mau-nhap-hang-hoa.xlsx', buildTemplate))
+app.post('/api/import/products', wrap(async (req) => {
+  const { rows } = await readWorkbook(importBuffer(req))
   const existing = (await fetchAll(() => db.from('products').select('name').order('id'))).map((r) => r.name)
   const { valid, errors } = validateRows(rows, existing)
   const total = rows.length
-  if (req.body?.confirm !== true) return { dryRun: true, total, valid: valid.length, errors, preview: valid.slice(0, 5) }
+  if (req.body?.confirm !== true) return { dryRun: true, total, valid: valid.length, count: valid.length, errors, sample: valid.slice(0, 5).map((p) => p.name) }
   const { saved, failed } = await insertProducts(db, valid)
+  return { dryRun: false, total, saved, errors: [...errors, ...failed].sort((a, b) => a.line - b.line) }
+}))
+
+// ---- Import đơn hàng bán từ Excel: mỗi dòng 1 mặt hàng, dòng cùng "Mã đơn" gộp thành 1 đơn (lib/orderImport.js) ----
+const importLists = async () => {
+  const [customers, products] = await Promise.all([
+    fetchAll(() => db.from('partners').select('id, name').eq('type', 'customer').order('name').order('id')),
+    fetchAll(() => db.from('products').select('id, name, sale_price').order('name').order('id'))
+  ])
+  return { customers, products }
+}
+app.get('/api/import/orders/template', sendXlsx('mau-nhap-don-hang.xlsx', async () => buildOrderTemplate(await importLists())))
+app.post('/api/import/orders', wrap(async (req) => {
+  const { rows } = await readWorkbook(importBuffer(req), { columns: ORDER_COLUMNS, maxRows: ORDER_MAX_ROWS, noun: 'đơn hàng' })
+  const { orders, errors, validRows } = validateOrders(rows, await importLists())
+  if (orders.length > ORDER_MAX_ORDERS) throw new Error(`File có ${orders.length} đơn, tối đa ${ORDER_MAX_ORDERS} đơn mỗi lần`)
+  const total = rows.length
+  if (req.body?.confirm !== true) {
+    const amount = orders.reduce((s, o) => s + o.total, 0)
+    return { dryRun: true, total, valid: validRows, count: orders.length, amount, errors, sample: orders.slice(0, 5).map((o) => `${o.partner_name} (${o.items.length} mặt hàng)`) }
+  }
+  const { saved, failed } = await createOrders(
+    (o) => rpc('create_order', { p: { type: 'out', partner_id: o.partner_id, order_date: o.order_date, note: o.note, paid: o.paid, items: o.items.map(({ product_id, qty, price }) => ({ product_id, qty, price })) } }),
+    orders
+  )
   return { dryRun: false, total, saved, errors: [...errors, ...failed].sort((a, b) => a.line - b.line) }
 }))
 
