@@ -384,12 +384,12 @@ html.kb .loginwrap{bottom:auto;top:var(--vvt,0px);height:var(--vvh,100%)}
 button.btn:disabled{opacity:.5}
 
 /* ===================================================================
-   Giao diện WEB (màn hình rộng ≥ 1024px): menu dọc bên trái, nội dung rộng,
+   Giao diện WEB (màn hình rộng ≥ 900px; từ 1100px thì danh sách 2 cột): menu dọc bên trái, nội dung rộng,
    hộp thoại ở giữa màn hình. Điện thoại / máy tính bảng giữ nguyên bố cục app ở trên.
    =================================================================== */
-@media (min-width:1024px){
+@media (min-width:900px){
   /* Khung: header trên cùng, menu trái, nội dung phải */
-  .app{max-width:none;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .app{max-width:none;display:grid;grid-template-columns:clamp(190px,20vw,240px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   header.top{grid-column:1/-1;grid-row:1;padding:8px 24px;gap:12px}
   .brandimg{width:38px;height:38px}
   header.top h1.sr-only{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:nowrap;flex:none;font-size:20px;font-weight:700}
@@ -421,10 +421,6 @@ button.btn:disabled{opacity:.5}
   .chip{font-size:13px;padding:5px 6px 5px 12px}
 
   /* Danh sách: 2 cột (dòng đơn / chuyến xe), các khối tổng hợp chiếm cả hàng */
-  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-content:start}
-  .plist>:not(.item){grid-column:1/-1}
-  /* Tổng quan: các thẻ biểu đồ xếp 2 cột */
-  .plist>.kpis~.card{grid-column:auto}
   .card svg[role=img]{max-width:100%}
   .plist .item.orow{padding:10px 14px;gap:12px;margin-bottom:10px;border-radius:12px}
   .plist .item.orow .t{font-size:16px}
@@ -437,8 +433,7 @@ button.btn:disabled{opacity:.5}
   .card.sum{font-size:15px}
 
   /* Tổng quan: 5 chỉ số một hàng; thẻ biểu đồ rộng thoải mái */
-  .grid2.kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:6px}
-  .kpis .stat:last-child:nth-child(odd){grid-column:auto}
+  .grid2.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:6px}
   .kpis .stat b{font-size:20px}
   .ctitle{font-size:16px}
 
@@ -473,6 +468,15 @@ button.btn:disabled{opacity:.5}
 
   /* Bản đồ chọn vị trí: khung vừa phải ở giữa thay vì phủ cả màn hình */
   .mapov{left:50%;right:auto;width:min(860px,92vw);top:5vh;height:90vh;transform:translateX(-50%);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+}
+
+/* Từ 1100px: danh sách 2 cột (dòng đơn / chuyến xe), thẻ biểu đồ Tổng quan 2 cột, 5 chỉ số một hàng */
+@media (min-width:1100px){
+  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-content:start}
+  .plist>:not(.item){grid-column:1/-1}
+  .plist>.kpis~.card{grid-column:auto}
+  .grid2.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpis .stat:last-child:nth-child(odd){grid-column:auto}
 }
 
 /* Màn hình rất rộng: nội dung rộng thêm một chút */
