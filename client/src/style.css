@@ -1,7 +1,10 @@
 :root{--pri:#c4161c;--acc:#eeb919;--dark:#6b0709;--bg:#f3f5f7;--card:#fff;--tx:#1f2937;--mut:#6b7280;--bd:#e5e7eb;--red:#c4161c;--grn:#16a34a;--nav:58px}
+button,input,select,textarea{font-family:inherit}
+/* Số tiền, số lượng: chữ số cùng bề rộng cho thẳng hàng */
+b,.nw,.stat b,.tri b{font-variant-numeric:tabular-nums}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body,#root{height:100%}
-body{margin:0;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 "Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;background:var(--bg);color:var(--tx);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 
 /* Khung: header + thanh tab cố định, chỉ <main> cuộn (không cuộn ngang) */
 .app{height:100%;display:flex;flex-direction:column;max-width:720px;margin:0 auto;background:var(--bg)}
