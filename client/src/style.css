@@ -726,3 +726,37 @@ header.top{justify-content:flex-start;gap:12px}
   .sidebrand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px;margin-bottom:8px;border-bottom:1px solid var(--bd);font-weight:700;font-size:15px;line-height:1.25;color:#fff}
   .sidebrand img{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;padding:1px;object-fit:contain}
 }
+
+/* Khối lọc cao hơn: ô ngày, ô tìm, nút Tìm, nút Xuất / Import Excel cùng một chiều cao */
+:root{--fh:52px}
+.pfilters .fgroup input,.pfilters>input,.pfilters .frow .btn,.pfilters .dfield,.pfilters .drow .btn,.pfilters .btn.act,.pfilters .fgroup select{height:var(--fh)}
+.pfilters .drow .dfield,.pfilters .drow .btn{margin-bottom:10px}
+.pfilters .btn,.pfilters .dfield{font-size:15px}
+@media (max-width:479px){.drow.withbtn .dfield{font-size:13px}}
+@media (min-width:900px){
+  :root{--fh:46px}
+  .pfilters .fgroup input,.pfilters input,.pfilters .frow .btn,.pfilters .dfield,.pfilters .drow .btn,.pfilters .btn.act{height:var(--fh);font-size:15px}
+  .pfilters .btn.act{padding:0 18px}
+}
+@media (max-width:479px){.drow.withbtn .dfield{font-size:12.5px}.drow.withbtn .dfield>svg{display:none}}
+@media (max-width:479px){
+  .drow.withbtn{gap:5px}
+  .drow.withbtn .dfield{font-size:12px;padding:0 22px 0 8px}
+  .drow.withbtn .dfield .fx{width:16px;height:16px;font-size:9px}
+  .drow.withbtn .btn{padding:0 11px}
+  .drow.withbtn .btn.act{padding:0 10px}
+}
+/* Điện thoại hẹp, hàng ngày + Tìm + Xuất Excel: hai ô ngày một hàng, Tìm và Xuất Excel hàng dưới */
+@media (max-width:479px){
+  .drow.withbtn{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .drow.withbtn .dfield{font-size:14px;padding:0 10px;gap:6px}
+  .drow.withbtn .dfield>svg{display:block}
+  .drow.withbtn .dfield .fx{width:20px;height:20px;font-size:11px}
+  .drow.withbtn .btn,.drow.withbtn .btn.act{padding:0 16px}
+  .drow.withbtn .btn:not(.act){grid-column:1/-1}
+  .drow.withbtn:has(.btn.act) .btn:not(.act){grid-column:auto}
+  .drow.withbtn .btn.act .lbl{display:inline}
+}
+.pfilters .dfield{white-space:nowrap}
+@media (max-width:479px){.pfilters .drow .dfield{font-size:14px;padding:0 10px;gap:6px}}
+@media (max-width:479px){.pfilters .drow .dfield>svg,.drow.withbtn .dfield>svg{display:none}}
